@@ -28,6 +28,10 @@ O corpo será cilíndrico e a locomoção será exclusivamente por rodas na part
 - [ ] Validar vídeo e coexistência com o controlador principal.
 - [ ] Executar testes de segurança, consumo, interferência e autonomia.
 
+## Estudos e decisões
+
+- [Estudo de aproveitamento do M5Stack StackChan](docs/estudo-stackchan.md): interação orientada a eventos, feedback pelo buzzer, integração NFC e alertas de energia, sem alterar a arquitetura V1.
+
 ## Princípios de engenharia
 
 1. A parada de emergência deve desabilitar fisicamente a tração e não depender de rede ou software de alto nível.
