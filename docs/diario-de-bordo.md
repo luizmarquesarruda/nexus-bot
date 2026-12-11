@@ -123,3 +123,17 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 76. **Documentação criada:** `docs/estudo-stackchan.md` registra o mapeamento de recursos, arquitetura de eventos, catálogo inicial de feedback, riscos, plano incremental e critérios de aceitação.
 77. **Estado de implementação:** esta fase é documental. Firmware, testes automatizados, ligação do buzzer, padrões sonoros, consumo e comportamento físico continuam **não implementados/não validados**.
 78. **Próxima etapa proposta:** implementar em firmware, sem hardware novo, a máquina de estados não bloqueante de feedback e a interface de eventos; testar prioridades, TTL, deduplicação, cancelamento e overflow antes de integrar o buzzer físico.
+
+
+## 2026-12-11 — primeira implementação do módulo de interação
+
+79. **Código inicial criado:** `firmware/esp32/src/interaction/InteractionController.h/.cpp` implementa núcleo C++11 independente de Arduino-ESP32/ESP-IDF. O hardware do buzzer é abstraído por `BuzzerOutput`; nenhum GPIO foi presumido.
+80. **Eventos implementados:** inicialização concluída, sistema pronto, checkpoint NFC, obstáculo, bateria baixa, falha de periférico e emergência.
+81. **Controles implementados:** fila fixa de 8 eventos, prioridades validadas por tipo, origem validada, preempção de feedback inferior, TTL de 1 a 60000 ms, rejeição de timestamp futuro, deduplicação por tipo/correlationId em janela de 1500 ms, mute de alertas não críticos e preservação do alerta sonoro de emergência.
+82. **Política de overflow:** se a fila estiver cheia, evento novo só substitui evento pendente de prioridade inferior. O retorno informa quando a fila está cheia. A emergência física não depende desta fila nem do buzzer.
+83. **Padrões iniciais:** frequências/durações provisórias foram definidas apenas como valores de software para testes; não representam calibração acústica nem recomendação elétrica do buzzer final.
+84. **Testes criados:** `tests/firmware/interaction_controller_test.cpp` cobre execução não bloqueante, TTL, timestamp futuro, deduplicação, preempção, overflow, mute, prioridade/origem inválidas e rollover do relógio. Os testes foram escritos, mas ainda não executados nesta atualização.
+85. **Documentação atualizada:** README, instruções do firmware, estratégia de testes e estudo StackChan alinhados ao primeiro módulo de interação. Referências antigas a Orange Pi e reconhecimento de voz foram removidas do plano de testes vigente, sem apagar o histórico do diário.
+86. **Limites:** framework, placa ESP32 exata, GPIO, buzzer, adaptador PWM/LEDC e integração com fontes reais de eventos continuam pendentes. O módulo não controla motores, não aciona a parada física e não pode autorizar movimento.
+87. **Estado de validação:** código e testes host-side escritos; compilação, execução automatizada, build para ESP32 e ensaios físicos **não validados**.
+88. **Próximo passo:** executar os testes C++11 em host; corrigir qualquer falha; depois selecionar framework/placa e implementar o adaptador físico do buzzer sem alterar a autoridade de segurança do controlador.
