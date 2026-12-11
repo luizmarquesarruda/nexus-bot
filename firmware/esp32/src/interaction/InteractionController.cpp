@@ -142,11 +142,6 @@ Controller::Pattern Controller::patternFor(EventType type) {
   return Pattern{0, 0};
 }
 
-bool Controller::sameKey(const Event& lhs, const Event& rhs) {
-  return lhs.type == rhs.type && lhs.correlationId != 0 &&
-         lhs.correlationId == rhs.correlationId;
-}
-
 bool Controller::wasRecentlySeen(const Event& event, uint32_t nowMs) const {
   if (event.correlationId == 0) {
     return false;
