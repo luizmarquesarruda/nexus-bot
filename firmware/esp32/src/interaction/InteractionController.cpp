@@ -4,17 +4,6 @@ namespace nexus {
 namespace interaction {
 namespace {
 
-const Controller::Step kBootSteps[] = {{1500, 80}, {0, 60}, {1900, 100}};
-const Controller::Step kReadySteps[] = {{1800, 90}};
-const Controller::Step kNfcSteps[] = {{1350, 70}, {0, 60}, {2100, 100}};
-const Controller::Step kObstacleSteps[] = {{900, 90}, {0, 130}, {900, 90}};
-const Controller::Step kBatterySteps[] = {
-    {700, 120}, {0, 100}, {700, 120}, {0, 100}, {700, 180}};
-const Controller::Step kFaultSteps[] = {
-    {600, 100}, {0, 100}, {600, 100}, {0, 100}, {600, 100}};
-const Controller::Step kEmergencySteps[] = {
-    {1200, 150}, {0, 70}, {1200, 150}, {0, 70}, {1200, 150}};
-
 Priority requiredPriority(EventType type) {
   switch (type) {
     case EventType::BootComplete:
@@ -93,21 +82,31 @@ bool Controller::isHigher(Priority lhs, Priority rhs) {
 }
 
 Controller::Pattern Controller::patternFor(EventType type) {
+  static const Step boot[] = {{1500, 80}, {0, 60}, {1900, 100}};
+  static const Step ready[] = {{1800, 90}};
+  static const Step nfc[] = {{1350, 70}, {0, 60}, {2100, 100}};
+  static const Step obstacle[] = {{900, 90}, {0, 130}, {900, 90}};
+  static const Step battery[] = {
+      {700, 120}, {0, 100}, {700, 120}, {0, 100}, {700, 180}};
+  static const Step fault[] = {
+      {600, 100}, {0, 100}, {600, 100}, {0, 100}, {600, 100}};
+  static const Step emergency[] = {
+      {1200, 150}, {0, 70}, {1200, 150}, {0, 70}, {1200, 150}};
   switch (type) {
     case EventType::BootComplete:
-      return Pattern{kBootSteps, static_cast<uint8_t>(sizeof(kBootSteps) / sizeof(kBootSteps[0]))};
+      return Pattern{boot, static_cast<uint8_t>(sizeof(boot) / sizeof(boot[0]))};
     case EventType::SystemReady:
-      return Pattern{kReadySteps, static_cast<uint8_t>(sizeof(kReadySteps) / sizeof(kReadySteps[0]))};
+      return Pattern{ready, static_cast<uint8_t>(sizeof(ready) / sizeof(ready[0]))};
     case EventType::NfcCheckpoint:
-      return Pattern{kNfcSteps, static_cast<uint8_t>(sizeof(kNfcSteps) / sizeof(kNfcSteps[0]))};
+      return Pattern{nfc, static_cast<uint8_t>(sizeof(nfc) / sizeof(nfc[0]))};
     case EventType::ObstacleDetected:
-      return Pattern{kObstacleSteps, static_cast<uint8_t>(sizeof(kObstacleSteps) / sizeof(kObstacleSteps[0]))};
+      return Pattern{obstacle, static_cast<uint8_t>(sizeof(obstacle) / sizeof(obstacle[0]))};
     case EventType::BatteryLow:
-      return Pattern{kBatterySteps, static_cast<uint8_t>(sizeof(kBatterySteps) / sizeof(kBatterySteps[0]))};
+      return Pattern{battery, static_cast<uint8_t>(sizeof(battery) / sizeof(battery[0]))};
     case EventType::PeripheralFault:
-      return Pattern{kFaultSteps, static_cast<uint8_t>(sizeof(kFaultSteps) / sizeof(kFaultSteps[0]))};
+      return Pattern{fault, static_cast<uint8_t>(sizeof(fault) / sizeof(fault[0]))};
     case EventType::EmergencyActivated:
-      return Pattern{kEmergencySteps, static_cast<uint8_t>(sizeof(kEmergencySteps) / sizeof(kEmergencySteps[0]))};
+      return Pattern{emergency, static_cast<uint8_t>(sizeof(emergency) / sizeof(emergency[0]))};
   }
   return Pattern{0, 0};
 }
