@@ -137,3 +137,7 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 86. **Limites:** framework, placa ESP32 exata, GPIO, buzzer, adaptador PWM/LEDC e integração com fontes reais de eventos continuam pendentes. O módulo não controla motores, não aciona a parada física e não pode autorizar movimento.
 87. **Estado de validação:** código e testes host-side escritos; compilação, execução automatizada, build para ESP32 e ensaios físicos **não validados**.
 88. **Próximo passo:** executar os testes C++11 em host; corrigir qualquer falha; depois selecionar framework/placa e implementar o adaptador físico do buzzer sem alterar a autoridade de segurança do controlador.
+
+
+89. **Validação automatizada adicionada:** criado `.github/workflows/interaction-host-tests.yml`, com compilação C++11 usando `-Wall -Wextra -Werror -pedantic` e execução dos testes host-side em pull requests para `main`, pushes em `main` e acionamento manual.
+90. **Estado do CI:** workflow criado nesta branch; execução e resultado ainda aguardam confirmação do GitHub Actions. Não declarar aprovação antes de consultar a execução.
