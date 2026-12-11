@@ -19,18 +19,23 @@ O corpo será cilíndrico e a locomoção será exclusivamente por rodas na part
 - [x] Arquitetura V1 simplificada aprovada e registrada.
 - [x] Controlador principal único ESP32 definido.
 - [x] ESP32-CAM independente definida para vídeo.
+- [x] Núcleo de interação por eventos e feedback não bloqueante criado.
+- [x] Testes host-side para o núcleo de interação escritos.
+- [ ] Executar os testes host-side e registrar resultado.
 - [ ] Selecionar modelos exatos das placas e módulos.
 - [ ] Medir o interior do corpo e definir massa/centro de gravidade.
 - [ ] Dimensionar motores, rodas, driver e bateria.
 - [ ] Definir pinagem, barramentos e alimentação.
-- [ ] Implementar e testar firmware do ESP32 principal.
+- [ ] Implementar o restante do firmware do ESP32 principal.
+- [ ] Integrar adaptador físico do buzzer e eventos reais.
 - [ ] Integrar e testar GPS, NFC, sensores e Pan-Tilt.
 - [ ] Validar vídeo e coexistência com o controlador principal.
 - [ ] Executar testes de segurança, consumo, interferência e autonomia.
 
 ## Estudos e decisões
 
-- [Estudo de aproveitamento do M5Stack StackChan](docs/estudo-stackchan.md): interação orientada a eventos, feedback pelo buzzer, integração NFC e alertas de energia, sem alterar a arquitetura V1.
+- [Estudo de aproveitamento do M5Stack StackChan](docs/estudo-stackchan.md): padrões de interação, eventos e feedback pelo buzzer.
+- [Módulo de interação do firmware](firmware/esp32/src/interaction/README.md): contrato técnico, integração e testes.
 
 ## Princípios de engenharia
 
