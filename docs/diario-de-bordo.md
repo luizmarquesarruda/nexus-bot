@@ -156,3 +156,14 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 99. **Orçamento:** manter R$ 800 como meta histórica de orçamento da V1 e acompanhar o subtotal confirmado, itens pendentes, frete/tributos e margem restante. Não apresentar subtotal parcial como custo final do robô.
 100. **Limite de atualização:** não há monitoramento automático contínuo garantido. A revisão de preços e opções deverá ocorrer sempre que houver modificação do repositório e sempre que a lista for retomada; valores só serão chamados de atuais após nova consulta.
 101. **Estado desta regra:** registrada como procedimento obrigatório de continuidade. A atualização da lista deve acompanhar cada modificação do repositório, e não ficar para uma revisão futura isolada.
+
+
+## 2026-12-11 — continuidade da auditoria e estudo RuView
+
+102. **CI confirmado:** o workflow `Interaction host tests` executou no GitHub Actions para o commit `4f14824a85cab85cd6f9350d91f167f61e1f2008` e terminou com conclusão `success`. Isso valida a compilação C++11 host-side e os testes desse workflow; não valida build na placa nem hardware físico.
+103. **Correção lógica do mute:** a auditoria identificou que eventos não críticos já enfileirados poderiam tocar depois de um ciclo rápido de mute/desmute. O controlador agora descarta eventos pendentes não críticos ao ativar mute e preserva eventos críticos. Foi acrescentado teste de regressão; a nova alteração aguarda CI.
+104. **RuView analisado:** repositório `ruvnet/RuView`, baseado em Wi-Fi CSI. O firmware documenta ESP32-S3 como alvo de produção e C6 como experimental; ESP32 original/C3 não são alvos suportados para o pipeline CSI principal. Não integrar ao ESP32 convencional da V1.
+105. **Decisão de arquitetura:** RuView fica como pesquisa futura e não entra na lista de compras nem no firmware V1. Uma eventual prova de conceito exigiria nós independentes, AP compatível, host de processamento e ensaios fixos; não substitui anticolisão.
+106. **Limitações de evidência:** sinais vitais e pose são tratados como experimentais. O benchmark de pose citado no estudo registra PCK@20 de 3,0% no ensaio inicial descrito pelo próprio projeto, abaixo da meta de 35%. Não usar essas inferências para segurança ou decisões críticas.
+107. **Estado de PR:** PR #4 permanece aberto e não mesclado. A execução anterior do CI passou; a nova alteração de mute ainda precisa de execução. Build ESP32 e validação física permanecem não validados.
+108. **Próxima prioridade:** aguardar CI da correção de mute; depois ampliar os testes de borda (TTL exatamente no limite, fila crítica, mute durante padrão ativo, overflow e rollover) antes de criar adaptador físico do buzzer.
