@@ -3,7 +3,7 @@
 **Data:** 2026-12-11  
 **Referência principal:** [M5Stack/StackChan](https://github.com/m5stack/StackChan)  
 **Documentação de hardware:** https://docs.m5stack.com/en/StackChan  
-**Status:** proposta de arquitetura e integração; nenhum recurso abaixo está validado em hardware.
+**Status:** núcleo de interação implementado em C++11 portátil; compilação host-side ainda pendente; integração física não validada.
 
 ## 1. Objetivo
 
@@ -85,11 +85,11 @@ Eventos com timestamp inválido, TTL expirado ou origem desconhecida devem ser d
 
 ## 7. Plano de implementação incremental
 
-**Etapa A — especificação (esta entrega):** documentar o mapeamento, estados, eventos, riscos e critérios de aceitação.
+**Etapa A — concluída documentalmente:** mapeamento, estados, eventos, riscos e critérios de aceitação registrados.
 
-**Etapa B — firmware sem hardware novo:** criar catálogo de eventos e máquina de estados de feedback usando o buzzer passivo já aprovado. Testar com buzzer simulado/mocks antes da ligação física.
+**Etapa B — código inicial criado:** `firmware/esp32/src/interaction/InteractionController.h/.cpp` implementa uma fila fixa de 8 eventos, prioridades, preempção, TTL, deduplicação por correlação, mute não crítico e padrões não bloqueantes através de uma interface abstrata de buzzer. Testes host-side foram escritos em `tests/firmware/interaction_controller_test.cpp`; execução/compilação ainda pendente.
 
-**Etapa C — integração controlada:** integrar primeiro eventos de inicialização, diagnóstico e NFC; depois alertas de bateria e obstáculos. Confirmar que os eventos não atrasam o controle de tração.
+**Etapa C — próxima:** integrar primeiro eventos de inicialização, diagnóstico e NFC; depois alertas de bateria e obstáculos. Confirmar que os eventos não atrasam o controle de tração.
 
 **Etapa D — validação física:** medir corrente, audibilidade, frequência de alertas, comportamento sob carga, ruído elétrico e efeito na autonomia.
 
@@ -103,8 +103,9 @@ Eventos com timestamp inválido, TTL expirado ou origem desconhecida devem ser d
 - Eventos duplicados/expirados são rejeitados.
 - Overflow da fila não bloqueia o controlador e gera diagnóstico.
 - Emergência e anticolisão continuam funcionando mesmo com feedback desabilitado ou travado.
-- Testes unitários cobrem prioridades, deduplicação, TTL, cancelamento e overflow.
+- Testes unitários escritos cobrem prioridades, preempção, deduplicação, TTL, rollover, mute, validação de origem e overflow; ainda não executados.
 - Consumo e autonomia só são declarados após medição física.
+- O adaptador físico PWM/LEDC ainda não foi implementado; placa, GPIO e buzzer não foram selecionados.
 - Recursos não testados permanecem marcados como **não validados**.
 
 ## 9. Referências e licença
