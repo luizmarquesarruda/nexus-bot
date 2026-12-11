@@ -145,3 +145,14 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 91. **Ajuste após revisão lógica:** a preempção agora ignora eventos de prioridade superior que já expiraram na fila. Foi acrescentado teste host-side para evitar que um alerta crítico vencido interrompa um padrão ainda válido.
 92. **Cobertura de testes:** nove funções de teste foram escritas; nenhuma é declarada aprovada até execução real do workflow/compilador.
 93. **CI pendente:** a consulta ao GitHub Actions não retornou execução nem status para os commits consultados. Verificar se Actions está habilitado no repositório e se o workflow foi disparado; não presumir sucesso.
+
+## 2026-12-11 — regra permanente de sincronização da lista de compras
+
+94. **Regra aprovada pelo usuário:** toda vez que qualquer arquivo, código, configuração ou documentação do repositório NEXUS BOT for modificado, a lista de compras do projeto também deverá ser revisada e atualizada na mesma frente de trabalho.
+95. **Atualização obrigatória da lista:** revalidar preços, disponibilidade e links dos componentes já listados; pesquisar alternativas mais acessíveis na Shopee e no TikTok Shop; registrar novas opções relevantes e comparar o custo total quando frete, impostos e cupons estiverem disponíveis.
+96. **Critério de escolha:** priorizar o menor custo total que atenda aos requisitos técnicos e de segurança. Não recomendar componente apenas por ser o mais barato quando houver risco de incompatibilidade, capacidade insuficiente ou baixa confiabilidade.
+97. **Rastreabilidade:** identificar preço e data da consulta, loja/anúncio, link, variações relevantes e ressalvas técnicas. Distinguir preço confirmado de estimativa, anúncio indisponível e marketplace sem resultado verificável. Não inventar links ou valores.
+98. **Dependências técnicas:** itens que dependam de medidas do barril, massa, corrente de partida/bloqueio dos motores, tensão, autonomia ou seleção de outros componentes devem permanecer marcados como aguardando especificação; não liberar compra prematuramente.
+99. **Orçamento:** manter R$ 800 como meta histórica de orçamento da V1 e acompanhar o subtotal confirmado, itens pendentes, frete/tributos e margem restante. Não apresentar subtotal parcial como custo final do robô.
+100. **Limite de atualização:** não há monitoramento automático contínuo garantido. A revisão de preços e opções deverá ocorrer sempre que houver modificação do repositório e sempre que a lista for retomada; valores só serão chamados de atuais após nova consulta.
+101. **Estado desta regra:** registrada como procedimento obrigatório de continuidade. A atualização da lista deve acompanhar cada modificação do repositório, e não ficar para uma revisão futura isolada.
