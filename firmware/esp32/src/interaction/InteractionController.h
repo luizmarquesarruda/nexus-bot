@@ -103,7 +103,6 @@ class Controller {
   static bool isExpired(const Event& event, uint32_t nowMs);
   static bool isHigher(Priority lhs, Priority rhs);
   static Pattern patternFor(EventType type);
-  static bool sameKey(const Event& lhs, const Event& rhs);
 
   bool wasRecentlySeen(const Event& event, uint32_t nowMs) const;
   void remember(const Event& event, uint32_t nowMs);
