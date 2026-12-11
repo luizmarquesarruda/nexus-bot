@@ -97,6 +97,8 @@ class Controller {
   };
 
   static bool isKnownEvent(EventType type);
+  static bool isKnownSource(EventSource source);
+  static bool sourceMatchesEvent(EventSource source, EventType type);
   static bool isValidPriority(Priority priority);
   static bool isExpired(const Event& event, uint32_t nowMs);
   static bool isHigher(Priority lhs, Priority rhs);
