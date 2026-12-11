@@ -77,6 +77,21 @@ static void testHighPriorityPreemptsLowPriority() {
   assert(buzzer.frequency == 900);
 }
 
+static void testExpiredHighPriorityDoesNotPreempt() {
+  FakeBuzzer buzzer;
+  Controller controller(buzzer);
+  assert(controller.post(makeEvent(EventType::SystemReady, EventSource::System,
+                                   Priority::Low, 0), 0) == PostResult::Accepted);
+  controller.tick(0);
+  assert(buzzer.frequency == 1800);
+  assert(controller.post(makeEvent(EventType::EmergencyActivated, EventSource::Safety,
+                                   Priority::Critical, 1, 91, 10), 1) ==
+         PostResult::Accepted);
+  controller.tick(12);
+  assert(buzzer.frequency == 1800);
+  assert(controller.isPlaying());
+}
+
 static void testQueueOverflowKeepsHigherPriority() {
   FakeBuzzer buzzer;
   Controller controller(buzzer);
@@ -131,6 +146,7 @@ int main() {
   testExpiryAndFutureTimestamp();
   testDeduplicationWindow();
   testHighPriorityPreemptsLowPriority();
+  testExpiredHighPriorityDoesNotPreempt();
   testQueueOverflowKeepsHigherPriority();
   testMuteDoesNotSuppressEmergency();
   testInvalidSourceAndPriorityAreRejected();
