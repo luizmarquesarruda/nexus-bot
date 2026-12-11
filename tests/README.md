@@ -1,31 +1,31 @@
 # Estratégia de testes
 
-## Testes de software
+## Testes de software e firmware
 
-- Parser e validação do protocolo UART.
-- Máquina de estados do assistente.
-- Expiração de comandos e tratamento de falhas.
-- Persistência e recuperação do SQLite.
-- Tratamento de falhas de reconhecimento de fala.
+- Núcleo de interação: fila limitada, prioridade, preempção, TTL, timestamp futuro, rollover do relógio, deduplicação, mute e origem/prioridade inválidas.
+- Parser e validação de protocolos entre módulos, quando definidos.
+- Máquinas de estado e tratamento de falhas.
+- Expiração de comandos e recuperação segura.
+- Validação de entradas de sensores e descarte de dados antigos.
 
 ## Testes de firmware em bancada
 
 - Boot com motores desabilitados.
-- STOP prioritário.
-- Timeout UART durante movimento.
+- STOP prioritário e parada física independente.
+- Timeout de comandos durante movimento.
 - Bumper e sensor de distância.
 - Encoders e controle de velocidade.
-- Buzzer e LEDs.
-- Reinício do ESP32 e da Orange Pi sem retomada involuntária.
+- Buzzer passivo com adaptador PWM/LEDC, após confirmar GPIO e componente.
+- Reinício do ESP32 sem retomada involuntária.
 
 ## Testes integrados
 
-- Orange Pi desconectada durante movimento.
-- Ruído elétrico de motores na UART e alimentação lógica.
-- Reconexão e recuperação de estado.
-- Comandos de voz em português em ambiente silencioso e ruidoso.
+- Perda de GPS, NFC ou ESP32-CAM sem comprometer a parada segura.
+- Ruído elétrico dos motores na alimentação lógica e nos barramentos.
+- Recuperação após falha sem retomada automática do movimento.
 - Temperatura e consumo sob carga contínua.
+- Verificação de que feedback/telemetria não atrasam o loop de controle.
 
 ## Critério de aceite
 
-Nenhum teste será marcado como aprovado sem execução e registro do resultado. Testes ainda não executados devem constar como **não validados**.
+Nenhum teste será marcado como aprovado sem execução e registro do resultado. Testes host-side não substituem compilação na placa, teste elétrico ou ensaio físico. Itens ainda não executados devem constar como **não validados**.
