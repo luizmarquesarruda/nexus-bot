@@ -121,6 +121,25 @@ static void testMuteDoesNotSuppressEmergency() {
   assert(buzzer.frequency == 1200);
 }
 
+static void testMuteDiscardsQueuedNonCriticalAndPreservesCritical() {
+  FakeBuzzer buzzer;
+  Controller controller(buzzer);
+
+  assert(controller.post(makeEvent(EventType::SystemReady, EventSource::System,
+                                   Priority::Low, 0, 11), 0) == PostResult::Accepted);
+  assert(controller.post(makeEvent(EventType::EmergencyActivated, EventSource::Safety,
+                                   Priority::Critical, 1, 12), 1) == PostResult::Accepted);
+  assert(controller.queuedCount() == 2);
+
+  controller.setMuted(true);
+  assert(controller.queuedCount() == 1);
+  controller.setMuted(false);
+  controller.tick(2);
+
+  assert(buzzer.frequency == 1200);
+  assert(controller.isPlaying());
+}
+
 static void testInvalidSourceAndPriorityAreRejected() {
   FakeBuzzer buzzer;
   Controller controller(buzzer);
@@ -149,6 +168,7 @@ int main() {
   testExpiredHighPriorityDoesNotPreempt();
   testQueueOverflowKeepsHigherPriority();
   testMuteDoesNotSuppressEmergency();
+  testMuteDiscardsQueuedNonCriticalAndPreservesCritical();
   testInvalidSourceAndPriorityAreRejected();
   testClockWraparound();
   return 0;
