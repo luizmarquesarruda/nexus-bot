@@ -288,7 +288,7 @@ void Controller::tick(uint32_t nowMs) {
   if (active_) {
     bool higherWaiting = false;
     for (size_t i = 0; i < kQueueCapacity; ++i) {
-      if (queue_[i].occupied &&
+      if (queue_[i].occupied && !isExpired(queue_[i].event, nowMs) &&
           isHigher(queue_[i].event.priority, activeEvent_.priority)) {
         higherWaiting = true;
         break;
