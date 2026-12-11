@@ -141,3 +141,7 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 
 89. **Validação automatizada adicionada:** criado `.github/workflows/interaction-host-tests.yml`, com compilação C++11 usando `-Wall -Wextra -Werror -pedantic` e execução dos testes host-side em pull requests para `main`, pushes em `main` e acionamento manual.
 90. **Estado do CI:** workflow criado nesta branch; execução e resultado ainda aguardam confirmação do GitHub Actions. Não declarar aprovação antes de consultar a execução.
+
+91. **Ajuste após revisão lógica:** a preempção agora ignora eventos de prioridade superior que já expiraram na fila. Foi acrescentado teste host-side para evitar que um alerta crítico vencido interrompa um padrão ainda válido.
+92. **Cobertura de testes:** nove funções de teste foram escritas; nenhuma é declarada aprovada até execução real do workflow/compilador.
+93. **CI pendente:** a consulta ao GitHub Actions não retornou execução nem status para os commits consultados. Verificar se Actions está habilitado no repositório e se o workflow foi disparado; não presumir sucesso.
