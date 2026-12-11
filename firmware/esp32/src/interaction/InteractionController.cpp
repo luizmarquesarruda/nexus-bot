@@ -61,6 +61,37 @@ bool Controller::isKnownEvent(EventType type) {
   return false;
 }
 
+bool Controller::isKnownSource(EventSource source) {
+  switch (source) {
+    case EventSource::System:
+    case EventSource::Navigation:
+    case EventSource::Nfc:
+    case EventSource::Safety:
+    case EventSource::Power:
+    case EventSource::Diagnostics:
+      return true;
+  }
+  return false;
+}
+
+bool Controller::sourceMatchesEvent(EventSource source, EventType type) {
+  switch (type) {
+    case EventType::BootComplete:
+    case EventType::SystemReady:
+      return source == EventSource::System;
+    case EventType::NfcCheckpoint:
+      return source == EventSource::Nfc;
+    case EventType::ObstacleDetected:
+    case EventType::EmergencyActivated:
+      return source == EventSource::Safety;
+    case EventType::BatteryLow:
+      return source == EventSource::Power;
+    case EventType::PeripheralFault:
+      return source == EventSource::Diagnostics;
+  }
+  return false;
+}
+
 bool Controller::isValidPriority(Priority priority) {
   return priority == Priority::Low || priority == Priority::Medium ||
          priority == Priority::High || priority == Priority::Critical;
@@ -193,7 +224,9 @@ bool Controller::dequeue(Event& event) {
 }
 
 PostResult Controller::post(const Event& event, uint32_t nowMs) {
-  if (!isKnownEvent(event.type) || !isValidPriority(event.priority) ||
+  if (!isKnownEvent(event.type) || !isKnownSource(event.source) ||
+      !sourceMatchesEvent(event.source, event.type) ||
+      !isValidPriority(event.priority) ||
       event.priority != requiredPriority(event.type)) {
     return PostResult::Invalid;
   }
