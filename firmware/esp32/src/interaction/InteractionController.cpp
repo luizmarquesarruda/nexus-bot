@@ -317,8 +317,21 @@ void Controller::tick(uint32_t nowMs) {
 
 void Controller::setMuted(bool muted) {
   muted_ = muted;
-  if (muted_ && active_ && activeEvent_.priority != Priority::Critical) {
+  if (!muted_) {
+    return;
+  }
+
+  if (active_ && activeEvent_.priority != Priority::Critical) {
     stopActive();
+  }
+
+  // Muting discards queued non-critical feedback instead of replaying it
+  // later if the user unmutes before the next tick.
+  for (size_t i = 0; i < kQueueCapacity; ++i) {
+    if (queue_[i].occupied &&
+        queue_[i].event.priority != Priority::Critical) {
+      queue_[i].occupied = false;
+    }
   }
 }
 
