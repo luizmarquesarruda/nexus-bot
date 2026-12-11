@@ -22,7 +22,7 @@ O corpo será cilíndrico e a locomoção será exclusivamente por rodas na part
 - [x] Núcleo de interação por eventos e feedback não bloqueante criado.
 - [x] Testes host-side para o núcleo de interação escritos.
 - [x] Workflow GitHub Actions criado para compilar e executar os testes host-side.
-- [ ] Executar os testes host-side e registrar resultado.
+- [x] Executar os testes host-side no GitHub Actions; execução registrada com sucesso no commit de 2026-12-11.
 - [ ] Selecionar modelos exatos das placas e módulos.
 - [ ] Medir o interior do corpo e definir massa/centro de gravidade.
 - [ ] Dimensionar motores, rodas, driver e bateria.
@@ -36,6 +36,7 @@ O corpo será cilíndrico e a locomoção será exclusivamente por rodas na part
 ## Estudos e decisões
 
 - [Estudo de aproveitamento do M5Stack StackChan](docs/estudo-stackchan.md): padrões de interação, eventos e feedback pelo buzzer.
+- [Estudo do RuView](docs/estudo-ruview.md): CSI/Wi-Fi sensing, compatibilidade, limitações e decisão de não integrar à V1.
 - [Módulo de interação do firmware](firmware/esp32/src/interaction/README.md): contrato técnico, integração e testes.
 
 ## Princípios de engenharia
