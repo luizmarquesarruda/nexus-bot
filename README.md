@@ -21,6 +21,7 @@ O corpo será cilíndrico e a locomoção será exclusivamente por rodas na part
 - [x] ESP32-CAM independente definida para vídeo.
 - [x] Núcleo de interação por eventos e feedback não bloqueante criado.
 - [x] Testes host-side para o núcleo de interação escritos.
+- [x] Workflow GitHub Actions criado para compilar e executar os testes host-side.
 - [ ] Executar os testes host-side e registrar resultado.
 - [ ] Selecionar modelos exatos das placas e módulos.
 - [ ] Medir o interior do corpo e definir massa/centro de gravidade.
