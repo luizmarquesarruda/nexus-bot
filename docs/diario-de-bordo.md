@@ -209,3 +209,7 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 135. **BOM revisada:** Shopee consultada em 12/12. ESP32 WROOM-32 a partir de R$ 15,32 em resultado internacional e opções nacionais em torno de R$ 39,90–47,49; ESP32-CAM OV2640 a R$ 81,70 (anúncio esgotado), R$ 107,26 (anúncio direto) e variantes de categoria a partir de R$ 45,38. TikTok Shop sem oferta verificável. Valores não são checkout e não autorizam compra.
 136. **Limite:** não houve mudança de hardware selecionado, pinagem, firmware de placa, parser de radar ou circuito elétrico. Nenhum teste físico executado nesta atualização.
 137. **Branch/PR:** alterações documentais permanecem em feat/stackchan-inspired-interaction, PR #4 aberto e sem merge.
+
+
+138. **Revisão final de documentação:** atualizados também o guia do módulo de interação e a estratégia geral de testes; corrigido o estado pendente dos testes host-side, que já haviam passado no CI #23. Corrigida a formatação da seção de revisão da lista de compras.
+139. **Integridade da documentação:** o índice docs/README.md aponta para os documentos criados e revisados; README raiz e README do firmware remetem à fonte de verdade atual. A revisão de documentação não altera código de firmware nem comprova integração física.
