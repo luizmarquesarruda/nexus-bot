@@ -196,3 +196,16 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 127. **Validação pendente:** CI após os novos commits; parser real do HLK-LD2410C com quadros capturados/documentados; compilação para placa física; teste elétrico, RF, janela frontal, vibração, falsos positivos, câmera/Pan-Tilt e autonomia. Nada disso é declarado concluído.
 
 128. **CI confirmado:** GitHub Actions run #23 no commit `7c6e0f70e91018550d291af1b0e12a1ee70808ff` concluiu com **success**. Passaram compilação C++11 e execução dos testes de interação e do PresenceController. Isso valida a lógica host-side, não o parser UART, firmware para a placa ou hardware físico.
+
+
+## 2026-12-12 — consolidação documental do projeto
+
+129. **Fonte de verdade criada:** docs/estado-atual.md consolida arquitetura V1, implementação, pendências e validação. Entradas antigas preservadas como histórico; decisões posteriores prevalecem.
+130. **Índice documental criado:** docs/README.md organiza documentos por requisitos, arquitetura, hardware, mecânica, elétrica, segurança, firmware, integração, testes, estudos e governança.
+131. **Documentos novos:** requisitos, ADRs, mecânica, segurança, integração, plano de testes e glossário.
+132. **Conflitos corrigidos:** referências operacionais antigas à Orange Pi/IA removidas dos documentos vigentes; pastas software/AI, assistant e memory marcadas fora do escopo V1.
+133. **UART revisada:** removido o link Orange Pi↔ESP32 como interface atual. A UART do radar depende do manual/revisão física do HLK-LD2410C.
+134. **Validação corrigida:** StackChan, firmware e README distinguem CI host-side aprovado de build para placa e validação física pendentes.
+135. **BOM revisada:** Shopee consultada em 12/12. ESP32 WROOM-32 a partir de R$ 15,32 em resultado internacional e opções nacionais em torno de R$ 39,90–47,49; ESP32-CAM OV2640 a R$ 81,70 (anúncio esgotado), R$ 107,26 (anúncio direto) e variantes de categoria a partir de R$ 45,38. TikTok Shop sem oferta verificável. Valores não são checkout e não autorizam compra.
+136. **Limite:** não houve mudança de hardware selecionado, pinagem, firmware de placa, parser de radar ou circuito elétrico. Nenhum teste físico executado nesta atualização.
+137. **Branch/PR:** alterações documentais permanecem em feat/stackchan-inspired-interaction, PR #4 aberto e sem merge.
