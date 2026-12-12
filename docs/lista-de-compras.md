@@ -47,7 +47,13 @@ Meta histórica da V1: **R$ 800**. Ainda não há custo total confiável. Os pre
 
 Não foi possível verificar anúncios específicos do HLK-LD2410C com preço e URL de produto nesta consulta. Manter a busca aberta para futuras revisões; não substituir por links genéricos inventados.
 
-## Revisão documental de preços — 2026-12-12\n\nNova consulta Shopee: ESP32 WROOM-32 apresentou resultado a partir de R$ 15,32 em oferta internacional e opções nacionais em torno de R$ 39,90–47,49. ESP32-CAM OV2640 apareceu a R$ 81,70 em anúncio marcado como esgotado, R$ 107,26 em anúncio direto e resultados de categoria com variantes a partir de R$ 45,38; não são necessariamente equivalentes. Valores não confirmam checkout.\n\nTikTok Shop: não foi possível confirmar anúncio específico verificável nesta rodada. Preços dos demais periféricos permanecem referências anteriores e não foram todos reconfirmados individualmente.\n\n## Histórico de revisão
+## Revisão documental de preços — 2026-12-12
+
+Nova consulta Shopee: ESP32 WROOM-32 apresentou resultado a partir de R$ 15,32 em oferta internacional e opções nacionais em torno de R$ 39,90–47,49. ESP32-CAM OV2640 apareceu a R$ 81,70 em anúncio marcado como esgotado, R$ 107,26 em anúncio direto e resultados de categoria com variantes a partir de R$ 45,38; não são necessariamente equivalentes. Valores não confirmam checkout.
+
+TikTok Shop: não foi possível confirmar anúncio específico verificável nesta rodada. Preços dos demais periféricos permanecem referências anteriores e não foram todos reconfirmados individualmente.
+
+## Histórico de revisão
 
 - 2026-12-11 — criada a lista inicial versionada no repositório; preços e opções pesquisados na Shopee. TikTok Shop sem resultados verificáveis nesta rodada. Motores, driver e sistema de energia permanecem pendentes de especificação.
 - 2026-12-11 — revisão durante auditoria: atualizados resultados de busca para ESP32 clássico, GPS, PN532, HC-SR04, buzzer, servo e TB6612FNG. Valores de busca não equivalem a checkout; variações, frete e estoque precisam ser conferidos. TikTok Shop continuou sem anúncio verificável. RuView não foi incluído na lista por incompatibilidade com a arquitetura V1 e por exigir hardware CSI adicional.
