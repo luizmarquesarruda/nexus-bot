@@ -71,4 +71,6 @@ Os testes são host-side com buzzer simulado. Eles não substituem compilação 
 - [ ] Integrar eventos reais de NFC, bateria, obstáculos e diagnóstico.
 - [ ] Medir corrente, audibilidade, latência e impacto no loop de controle.
 
-O filtro de presença usa confirmação inicial de 600 ms, histerese de ausência de 2500 ms e estado de saúde separado; amostras ficam stale após 1500 ms. São parâmetros provisórios, a calibrar com o radar montado.\n\nTudo que não foi executado em hardware permanece **não validado**.
+O filtro de presença usa confirmação inicial de 600 ms, histerese de ausência de 2500 ms e estado de saúde separado; amostras ficam stale após 1500 ms. São parâmetros provisórios, a calibrar com o radar montado.
+
+Tudo que não foi executado em hardware permanece **não validado**.
