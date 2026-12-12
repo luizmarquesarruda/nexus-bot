@@ -194,3 +194,5 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 125. **Documentação sincronizada:** atualizado README principal e `firmware/esp32/README.md`; criado `docs/arquitetura-firmware-esp32.md`.
 126. **Limites deliberados:** não foi criado main.cpp, PlatformIO/ESP-IDF config, pinagem ou driver UART real. Modelo exato da placa ESP32, framework, baud rate/protocolo do radar, driver de motores, servos e câmera ainda não estão confirmados. Implementar esses detalhes agora exigiria presumir hardware e protocolo não validados.
 127. **Validação pendente:** CI após os novos commits; parser real do HLK-LD2410C com quadros capturados/documentados; compilação para placa física; teste elétrico, RF, janela frontal, vibração, falsos positivos, câmera/Pan-Tilt e autonomia. Nada disso é declarado concluído.
+
+128. **CI confirmado:** GitHub Actions run #23 no commit `7c6e0f70e91018550d291af1b0e12a1ee70808ff` concluiu com **success**. Passaram compilação C++11 e execução dos testes de interação e do PresenceController. Isso valida a lógica host-side, não o parser UART, firmware para a placa ou hardware físico.
