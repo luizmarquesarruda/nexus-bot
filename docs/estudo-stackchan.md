@@ -3,7 +3,7 @@
 **Data:** 2026-12-11  
 **Referência principal:** [M5Stack/StackChan](https://github.com/m5stack/StackChan)  
 **Documentação de hardware:** https://docs.m5stack.com/en/StackChan  
-**Status:** núcleo de interação implementado em C++11 portátil; compilação host-side ainda pendente; integração física não validada.
+**Status:** núcleo de interação implementado em C++11 portátil; testes host-side executados no CI #23 com sucesso; integração física não validada.
 
 ## 1. Objetivo
 
@@ -103,7 +103,7 @@ Eventos com timestamp inválido, TTL expirado ou origem desconhecida devem ser d
 - Eventos duplicados/expirados são rejeitados.
 - Overflow da fila não bloqueia o controlador e gera diagnóstico.
 - Emergência e anticolisão continuam funcionando mesmo com feedback desabilitado ou travado.
-- Testes unitários escritos cobrem prioridades, preempção, deduplicação, TTL, rollover, mute, validação de origem e overflow; ainda não executados.
+- Testes unitários escritos cobrem prioridades, preempção, deduplicação, TTL, rollover, mute, validação de origem e overflow; executados no CI #23; não substituem ensaios físicos.
 - Consumo e autonomia só são declarados após medição física.
 - O adaptador físico PWM/LEDC ainda não foi implementado; placa, GPIO e buzzer não foram selecionados.
 - Recursos não testados permanecem marcados como **não validados**.
