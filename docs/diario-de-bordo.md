@@ -112,3 +112,104 @@ Executar a Fase 1: confirmar a placa Orange Pi 4 Pro exata e preparar uma imagem
 68. **Segurança:** sensores anticolisão e circuito de parada devem permanecer ligados ao ESP32 principal. A parada de emergência deve desabilitar fisicamente a tração, sem depender da ESP32-CAM, de rede ou de software de alto nível. Perda de câmera, GPS ou NFC não pode impedir a parada segura.
 69. **Plano de validação atualizado:** primeiro validar o ESP32 principal em bancada com alimentação protegida, driver, motores, encoders e emergência; depois integrar periféricos um a um (sensores, NFC, GPS e Pan-Tilt); validar a ESP32-CAM separadamente e, por último, testar coexistência, interferência, consumo e falhas. Nenhum desses testes é declarado concluído por esta decisão documental.
 70. **Documentação:** README, arquitetura, hardware e software foram alinhados à arquitetura V1 sem IA embarcada e sem três ESP32 Mini. Modelos exatos das placas, pinagem, bateria, motores, sensores, câmera e custos continuam pendentes de seleção e teste.
+
+## 2026-12-11 — estudo de aproveitamento do M5Stack StackChan
+
+71. **Referência técnica estudada:** M5Stack StackChan e sua documentação oficial. O projeto demonstra padrões úteis de interação expressiva, sensores, NFC, telemetria, eventos, feedback visual/sonoro, conectividade e atualização de firmware.
+72. **Limite de escopo:** o StackChan será referência arquitetural, não uma troca de plataforma. Permanecem válidas as decisões de V1 de um ESP32 convencional principal, um ESP32-CAM independente, sem IA embarcada, sem microfone, sem alto-falante e sem voz falada.
+73. **Recursos selecionados:** adotar conceitualmente uma camada de comportamento/feedback orientada a eventos, estados expressivos e catálogo de padrões para o buzzer passivo. Reaproveitar NFC como origem de eventos de checkpoint e monitoramento de bateria como origem de alertas.
+74. **Recursos condicionais:** LED de status, IMU adicional, BLE/Wi-Fi de diagnóstico e OTA só poderão avançar após justificar custo, GPIO, consumo, segurança e necessidade real. Não adicionar tela, câmera adicional, servos de expressão, touch panel, microfones ou alto-falante à V1.
+75. **Segurança preservada:** a camada de interação não terá autoridade sobre tração ou emergência. Nenhum evento de NFC, câmera ou rede pode autorizar movimento. A emergência física e anticolisão permanecem independentes de rede e feedback.
+76. **Documentação criada:** `docs/estudo-stackchan.md` registra o mapeamento de recursos, arquitetura de eventos, catálogo inicial de feedback, riscos, plano incremental e critérios de aceitação.
+77. **Estado de implementação:** esta fase é documental. Firmware, testes automatizados, ligação do buzzer, padrões sonoros, consumo e comportamento físico continuam **não implementados/não validados**.
+78. **Próxima etapa proposta:** implementar em firmware, sem hardware novo, a máquina de estados não bloqueante de feedback e a interface de eventos; testar prioridades, TTL, deduplicação, cancelamento e overflow antes de integrar o buzzer físico.
+
+
+## 2026-12-11 — primeira implementação do módulo de interação
+
+79. **Código inicial criado:** `firmware/esp32/src/interaction/InteractionController.h/.cpp` implementa núcleo C++11 independente de Arduino-ESP32/ESP-IDF. O hardware do buzzer é abstraído por `BuzzerOutput`; nenhum GPIO foi presumido.
+80. **Eventos implementados:** inicialização concluída, sistema pronto, checkpoint NFC, obstáculo, bateria baixa, falha de periférico e emergência.
+81. **Controles implementados:** fila fixa de 8 eventos, prioridades validadas por tipo, origem validada, preempção de feedback inferior, TTL de 1 a 60000 ms, rejeição de timestamp futuro, deduplicação por tipo/correlationId em janela de 1500 ms, mute de alertas não críticos e preservação do alerta sonoro de emergência.
+82. **Política de overflow:** se a fila estiver cheia, evento novo só substitui evento pendente de prioridade inferior. O retorno informa quando a fila está cheia. A emergência física não depende desta fila nem do buzzer.
+83. **Padrões iniciais:** frequências/durações provisórias foram definidas apenas como valores de software para testes; não representam calibração acústica nem recomendação elétrica do buzzer final.
+84. **Testes criados:** `tests/firmware/interaction_controller_test.cpp` cobre execução não bloqueante, TTL, timestamp futuro, deduplicação, preempção, overflow, mute, prioridade/origem inválidas e rollover do relógio. Os testes foram escritos, mas ainda não executados nesta atualização.
+85. **Documentação atualizada:** README, instruções do firmware, estratégia de testes e estudo StackChan alinhados ao primeiro módulo de interação. Referências antigas a Orange Pi e reconhecimento de voz foram removidas do plano de testes vigente, sem apagar o histórico do diário.
+86. **Limites:** framework, placa ESP32 exata, GPIO, buzzer, adaptador PWM/LEDC e integração com fontes reais de eventos continuam pendentes. O módulo não controla motores, não aciona a parada física e não pode autorizar movimento.
+87. **Estado de validação:** código e testes host-side escritos; compilação, execução automatizada, build para ESP32 e ensaios físicos **não validados**.
+88. **Próximo passo:** executar os testes C++11 em host; corrigir qualquer falha; depois selecionar framework/placa e implementar o adaptador físico do buzzer sem alterar a autoridade de segurança do controlador.
+
+
+89. **Validação automatizada adicionada:** criado `.github/workflows/interaction-host-tests.yml`, com compilação C++11 usando `-Wall -Wextra -Werror -pedantic` e execução dos testes host-side em pull requests para `main`, pushes em `main` e acionamento manual.
+90. **Estado do CI:** workflow criado nesta branch; execução e resultado ainda aguardam confirmação do GitHub Actions. Não declarar aprovação antes de consultar a execução.
+
+91. **Ajuste após revisão lógica:** a preempção agora ignora eventos de prioridade superior que já expiraram na fila. Foi acrescentado teste host-side para evitar que um alerta crítico vencido interrompa um padrão ainda válido.
+92. **Cobertura de testes:** nove funções de teste foram escritas; nenhuma é declarada aprovada até execução real do workflow/compilador.
+93. **CI pendente:** a consulta ao GitHub Actions não retornou execução nem status para os commits consultados. Verificar se Actions está habilitado no repositório e se o workflow foi disparado; não presumir sucesso.
+
+## 2026-12-11 — regra permanente de sincronização da lista de compras
+
+94. **Regra aprovada pelo usuário:** toda vez que qualquer arquivo, código, configuração ou documentação do repositório NEXUS BOT for modificado, a lista de compras do projeto também deverá ser revisada e atualizada na mesma frente de trabalho.
+95. **Atualização obrigatória da lista:** revalidar preços, disponibilidade e links dos componentes já listados; pesquisar alternativas mais acessíveis na Shopee e no TikTok Shop; registrar novas opções relevantes e comparar o custo total quando frete, impostos e cupons estiverem disponíveis.
+96. **Critério de escolha:** priorizar o menor custo total que atenda aos requisitos técnicos e de segurança. Não recomendar componente apenas por ser o mais barato quando houver risco de incompatibilidade, capacidade insuficiente ou baixa confiabilidade.
+97. **Rastreabilidade:** identificar preço e data da consulta, loja/anúncio, link, variações relevantes e ressalvas técnicas. Distinguir preço confirmado de estimativa, anúncio indisponível e marketplace sem resultado verificável. Não inventar links ou valores.
+98. **Dependências técnicas:** itens que dependam de medidas do barril, massa, corrente de partida/bloqueio dos motores, tensão, autonomia ou seleção de outros componentes devem permanecer marcados como aguardando especificação; não liberar compra prematuramente.
+99. **Orçamento:** manter R$ 800 como meta histórica de orçamento da V1 e acompanhar o subtotal confirmado, itens pendentes, frete/tributos e margem restante. Não apresentar subtotal parcial como custo final do robô.
+100. **Limite de atualização:** não há monitoramento automático contínuo garantido. A revisão de preços e opções deverá ocorrer sempre que houver modificação do repositório e sempre que a lista for retomada; valores só serão chamados de atuais após nova consulta.
+101. **Estado desta regra:** registrada como procedimento obrigatório de continuidade. A atualização da lista deve acompanhar cada modificação do repositório, e não ficar para uma revisão futura isolada.
+
+
+## 2026-12-11 — continuidade da auditoria e estudo RuView
+
+102. **CI confirmado:** o workflow `Interaction host tests` executou no GitHub Actions para o commit `4f14824a85cab85cd6f9350d91f167f61e1f2008` e terminou com conclusão `success`. Isso valida a compilação C++11 host-side e os testes desse workflow; não valida build na placa nem hardware físico.
+103. **Correção lógica do mute:** a auditoria identificou que eventos não críticos já enfileirados poderiam tocar depois de um ciclo rápido de mute/desmute. O controlador agora descarta eventos pendentes não críticos ao ativar mute e preserva eventos críticos. Foi acrescentado teste de regressão; a nova alteração aguarda CI.
+104. **RuView analisado:** repositório `ruvnet/RuView`, baseado em Wi-Fi CSI. O firmware documenta ESP32-S3 como alvo de produção e C6 como experimental; ESP32 original/C3 não são alvos suportados para o pipeline CSI principal. Não integrar ao ESP32 convencional da V1.
+105. **Decisão de arquitetura:** RuView fica como pesquisa futura e não entra na lista de compras nem no firmware V1. Uma eventual prova de conceito exigiria nós independentes, AP compatível, host de processamento e ensaios fixos; não substitui anticolisão.
+106. **Limitações de evidência:** sinais vitais e pose são tratados como experimentais. O benchmark de pose citado no estudo registra PCK@20 de 3,0% no ensaio inicial descrito pelo próprio projeto, abaixo da meta de 35%. Não usar essas inferências para segurança ou decisões críticas.
+107. **Estado de PR:** PR #4 permanece aberto e não mesclado. A execução anterior do CI passou; a nova alteração de mute ainda precisa de execução. Build ESP32 e validação física permanecem não validados.
+108. **Próxima prioridade:** aguardar CI da correção de mute; depois ampliar os testes de borda (TTL exatamente no limite, fila crítica, mute durante padrão ativo, overflow e rollover) antes de criar adaptador físico do buzzer.
+
+
+## 2026-12-12 — inclusão do radar de presença humana HLK-LD2410C
+
+109. **Componente selecionado para protótipo:** Hi-Link HLK-LD2410C, radar FMCW de presença humana em 24 GHz. Quantidade prevista: 1 unidade. Situação: incluído na lista de compras; ainda não comprado nem validado fisicamente.
+110. **Função aprovada:** atuar como gatilho de presença/micro movimento para iniciar a sequência de atenção do NEXUS. O ESP32 principal recebe estado/dados por UART e, opcionalmente, GPIO OUT; aplica filtragem, histerese, cooldown e temporização de ausência.
+111. **Atenção visual:** após presença confirmada, a ESP32-CAM pode fornecer imagem para localização visual; a posição da pessoa no quadro orienta o único Pan-Tilt da câmera. O radar não fornece direção angular e não identifica pessoas.
+112. **Montagem:** radar fixo na frente do barril, separado do Pan-Tilt, com janela/carenagem não metálica. A estrutura metálica pode bloquear/refletir 24 GHz; vibração, rotação, motores, servos e conversores podem gerar interferência/falsos positivos e precisam de teste.
+113. **Parâmetros de referência:** 5 V DC, fonte com capacidade superior a 200 mA, corrente média publicada de aproximadamente 79 mA, UART/GPIO com nível lógico 3,3 V, alcance configurável publicado de 0,75 a 6 m, resolução de 0,75 m e campo aproximado de ±60°. Confirmar manual, revisão e pinout da unidade recebida.
+114. **Energia:** consumo médio de referência estimado em 0,395 W no barramento de 5 V, aproximadamente 1,9 Wh por dia se ligado continuamente, sem perdas de conversão. Medir consumo real e impacto na autonomia.
+115. **Limites de segurança:** HLK-LD2410C não é sensor anticolisão, não controla tração, não substitui bumpers/sensores de distância e não aciona emergência. Falha do radar deve desabilitar apenas a função de atenção.
+116. **Limite de escopo V1 preservado:** sem adicionar microcontrolador; radar conecta ao ESP32 principal. Mantidos ESP32-CAM independente, um único Pan-Tilt e buzzer passivo. Microfone, alto-falante, voz falada e conversação não entram nesta atualização.
+117. **Lista de compras sincronizada:** adicionada uma unidade do HLK-LD2410C. Consulta de 2026-12-12: anúncio multivariante Shopee R$ 10,41–27,55 (variante LD2410C deve ser selecionada/confirmada); referência de acompanhamento AliExpress R$ 31,09 consultada em 09/12, não checkout ao vivo; SmartKits R$ 59,90. TikTok Shop sem anúncio verificável nesta consulta. Frete, tributos, estoque e variante final pendentes.
+118. **Documentação criada/atualizada:** criado `docs/estudo-hlk-ld2410c.md`; atualizados arquitetura, lista de compras e README. Todas as alterações nesta frente estão na branch `feat/stackchan-inspired-interaction`, PR #4, sem mesclar.
+119. **Plano de validação:** bancada elétrica/UART/GPIO; detecção em movimento e parada; ajuste de zonas/sensibilidade/ausência; ensaio com janela do barril; falsos positivos durante movimento/vibração; coexistência com câmera/Wi-Fi; corrente e autonomia. Nenhum desses testes é declarado concluído.
+
+
+## 2026-12-12 — arquitetura inicial do firmware ESP32 e filtro de presença
+
+120. **Arquitetura de código iniciada:** criada a especificação modular em `docs/arquitetura-firmware-esp32.md`. O ESP32 convencional permanece controlador principal; ESP32-CAM independente cuida apenas de vídeo; Hi-Link HLK-LD2410C liga-se ao ESP32 principal por UART (GPIO OUT opcional).
+121. **Módulo implementado:** criado `firmware/esp32/src/presence/PresenceController.h/.cpp`, C++11 portátil e sem dependência de Arduino-ESP32/ESP-IDF. Recebe observações normalizadas, confirma presença por 600 ms, aplica histerese de ausência de 2500 ms e sinaliza amostra stale após 1500 ms. Esses tempos são parâmetros iniciais de software, sujeitos a calibração em ensaios reais.
+122. **Contrato de segurança:** quadro inválido/parcial não é tratado como ausência; perda de amostras não apaga silenciosamente a última presença. O controlador de presença não chama câmera, Pan-Tilt, buzzer ou motores. A camada de aplicação deverá consumir as transições Detected/Cleared.
+123. **Testes criados:** `tests/firmware/presence_controller_test.cpp` cobre debounce, detecção transitória, histerese, retorno durante limpeza, quadros inválidos, sensor stale, telemetria de distância e rollover de millis(). Um teste smoke C++11 executado no ambiente de trabalho passou; execução completa pelo GitHub Actions permanece pendente.
+124. **CI atualizado:** workflow `.github/workflows/interaction-host-tests.yml` compila e executa testes de interação e presença com C++11 e warnings tratados como erros. Incluídos caminhos de disparo para o novo módulo e teste.
+125. **Documentação sincronizada:** atualizado README principal e `firmware/esp32/README.md`; criado `docs/arquitetura-firmware-esp32.md`.
+126. **Limites deliberados:** não foi criado main.cpp, PlatformIO/ESP-IDF config, pinagem ou driver UART real. Modelo exato da placa ESP32, framework, baud rate/protocolo do radar, driver de motores, servos e câmera ainda não estão confirmados. Implementar esses detalhes agora exigiria presumir hardware e protocolo não validados.
+127. **Validação pendente:** CI após os novos commits; parser real do HLK-LD2410C com quadros capturados/documentados; compilação para placa física; teste elétrico, RF, janela frontal, vibração, falsos positivos, câmera/Pan-Tilt e autonomia. Nada disso é declarado concluído.
+
+128. **CI confirmado:** GitHub Actions run #23 no commit `7c6e0f70e91018550d291af1b0e12a1ee70808ff` concluiu com **success**. Passaram compilação C++11 e execução dos testes de interação e do PresenceController. Isso valida a lógica host-side, não o parser UART, firmware para a placa ou hardware físico.
+
+
+## 2026-12-12 — consolidação documental do projeto
+
+129. **Fonte de verdade criada:** docs/estado-atual.md consolida arquitetura V1, implementação, pendências e validação. Entradas antigas preservadas como histórico; decisões posteriores prevalecem.
+130. **Índice documental criado:** docs/README.md organiza documentos por requisitos, arquitetura, hardware, mecânica, elétrica, segurança, firmware, integração, testes, estudos e governança.
+131. **Documentos novos:** requisitos, ADRs, mecânica, segurança, integração, plano de testes e glossário.
+132. **Conflitos corrigidos:** referências operacionais antigas à Orange Pi/IA removidas dos documentos vigentes; pastas software/AI, assistant e memory marcadas fora do escopo V1.
+133. **UART revisada:** removido o link Orange Pi↔ESP32 como interface atual. A UART do radar depende do manual/revisão física do HLK-LD2410C.
+134. **Validação corrigida:** StackChan, firmware e README distinguem CI host-side aprovado de build para placa e validação física pendentes.
+135. **BOM revisada:** Shopee consultada em 12/12. ESP32 WROOM-32 a partir de R$ 15,32 em resultado internacional e opções nacionais em torno de R$ 39,90–47,49; ESP32-CAM OV2640 a R$ 81,70 (anúncio esgotado), R$ 107,26 (anúncio direto) e variantes de categoria a partir de R$ 45,38. TikTok Shop sem oferta verificável. Valores não são checkout e não autorizam compra.
+136. **Limite:** não houve mudança de hardware selecionado, pinagem, firmware de placa, parser de radar ou circuito elétrico. Nenhum teste físico executado nesta atualização.
+137. **Branch/PR:** alterações documentais permanecem em feat/stackchan-inspired-interaction, PR #4 aberto e sem merge.
+
+
+138. **Revisão final de documentação:** atualizados também o guia do módulo de interação e a estratégia geral de testes; corrigido o estado pendente dos testes host-side, que já haviam passado no CI #23. Corrigida a formatação da seção de revisão da lista de compras.
+139. **Integridade da documentação:** o índice docs/README.md aponta para os documentos criados e revisados; README raiz e README do firmware remetem à fonte de verdade atual. A revisão de documentação não altera código de firmware nem comprova integração física.

@@ -1,15 +1,5 @@
-# Memória local
+# Memória persistente — fora do escopo da V1
 
-SQLite é a opção inicial para armazenar configurações, eventos, sessões e memória operacional.
+A V1 não possui computador host nem banco SQLite. A necessidade de armazenamento persistente ainda não foi definida para os requisitos embarcados atuais.
 
-Requisitos:
-- esquema versionado;
-- transações e integridade;
-- cópias de segurança exportáveis;
-- retenção configurável sem apagar dados importantes silenciosamente;
-- timestamps consistentes;
-- testes de recuperação após encerramento inesperado.
-
-Não armazenar credenciais em texto puro.
-
-Status: não implementado.
+Se versão futura exigir histórico/configuração, avaliar primeiro NVS/flash do ESP32, retenção, desgaste, integridade, migração e recuperação. SQLite só deve ser considerado com host aprovado e justificativa medida. Não implementar armazenamento por inércia.

@@ -1,7 +1,5 @@
-# Serviço assistant
+# Serviço assistant — fora do escopo da V1
 
-Ponto de entrada futuro para a máquina de estados, orquestração de tarefas, interface local e cliente UART.
+A V1 não possui computador host, serviço assistant ou orquestrador de IA. O controle local fica no ESP32 principal; a ESP32-CAM é independente e restrita a vídeo.
 
-O serviço não deve acionar motores diretamente. Toda solicitação de movimento passa por validação de intenção e pelo protocolo com o ESP32.
-
-Status: não implementado.
+Uma camada de operador/assistente poderá ser estudada em versão futura, mas não pode comandar motores diretamente nem alterar a autoridade do supervisor. Não há serviço implementado nesta pasta.

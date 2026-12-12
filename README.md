@@ -1,41 +1,46 @@
 # NEXUS BOT
 
-Robô móvel compacto, com controle embarcado por microcontrolador e câmera independente. A V1 prioriza movimento confiável, segurança física, identificação de pontos por NFC e localização externa por GPS quando houver céu aberto.
+Robô móvel compacto, de corpo cilíndrico baseado em barril de 5 litros, com locomoção por rodas inferiores. A V1 é embarcada: um ESP32 convencional coordena o robô e uma ESP32-CAM independente fornece vídeo.
 
-O corpo será cilíndrico e a locomoção será exclusivamente por rodas na parte inferior. As dimensões internas ainda precisam ser medidas; motores, rodas, bateria e estrutura não estão dimensionados.
+> **Estado geral:** arquitetura conceitual aprovada; implementação parcial de software; hardware, dimensões, energia, pinagem, mobilidade e integração física ainda não validados.
 
-## Arquitetura V1 aprovada
+## Decisões vigentes da V1
+- Um ESP32 convencional como controlador principal e autoridade local de movimento/segurança.
+- Uma ESP32-CAM independente, dedicada à captura/transmissão de vídeo; não controla tração.
+- Radar fixo **Hi-Link HLK-LD2410C Human Presence Radar 24 GHz**, ligado ao ESP32 principal, para presença/atenção; não é anticolisão e não fornece direção angular.
+- Um único Pan-Tilt orienta a câmera; radar fixo no corpo.
+- Rodas inferiores; sem pernas laterais.
+- Buzzer piezo passivo como única saída sonora. Sem microfone, alto-falante, voz falada ou conversação na V1.
+- Sem Orange Pi, Raspberry Pi, LLM, IA embarcada ou ESP32 Mini auxiliares na V1.
+- Emergência física independente; sensores anticolisão no ESP32 principal.
 
-- **1 ESP32 convencional principal:** motores, encoders, sensores anticolisão, emergência, GPS, NFC, sensores ambientais, Pan-Tilt da câmera, bateria e coordenação.
-- **1 ESP32-CAM independente:** captura e transmissão de vídeo. Não controla motores nem funções de segurança.
-- **Sem IA embarcada e sem Orange Pi** na V1.
-- **Sem três ESP32 Mini:** GPS, NFC e sensores ambientais serão conectados ao ESP32 principal.
-- Um segundo ESP32 convencional só será considerado se testes demonstrarem uma limitação concreta de GPIO, processamento, barramentos ou distribuição física.
-- Um único Pan-Tilt para a câmera.
-- Buzzer piezo passivo com padrões sonoros próprios; sem alto-falante ou voz falada.
+## Estado de implementação
+- [x] Arquitetura geral e limites de segurança documentados.
+- [x] Núcleo portátil C++11 de interação por eventos.
+- [x] Filtro temporal portátil C++11 de presença.
+- [x] Testes host-side dos dois módulos.
+- [x] GitHub Actions para compilar/executar testes host-side; run #23 registrado como success.
+- [ ] Selecionar modelos/revisões exatos das placas.
+- [ ] Medir interior do barril, massa e centro de gravidade.
+- [ ] Fechar motores, rodas, driver, bateria e conversores.
+- [ ] Definir circuito de emergência, pinagem e framework.
+- [ ] Implementar parser UART real do HLK-LD2410C com base no manual da unidade.
+- [ ] Implementar supervisor, tração, encoders e anticolisão.
+- [ ] Integrar buzzer físico, ESP32-CAM, vídeo e Pan-Tilt.
+- [ ] Ensaiar RF, vibração, ruído, temperatura, consumo, autonomia e segurança.
 
-## Estado do projeto
+## Documentação
+Consulte o [índice documental](docs/README.md). Documentos centrais: [Estado atual](docs/estado-atual.md), [Requisitos](docs/requisitos.md), [Arquitetura](docs/arquitetura.md), [Firmware](docs/arquitetura-firmware-esp32.md), [Hardware](docs/hardware.md), [Mecânica](docs/mecanica.md), [Elétrica](docs/eletrica.md), [Segurança](docs/seguranca.md), [Integração](docs/integracao.md), [Plano de testes](docs/plano-de-testes.md), [Lista de compras](docs/lista-de-compras.md) e [Diário de bordo](docs/diario-de-bordo.md).
 
-- [x] Arquitetura V1 simplificada aprovada e registrada.
-- [x] Controlador principal único ESP32 definido.
-- [x] ESP32-CAM independente definida para vídeo.
-- [ ] Selecionar modelos exatos das placas e módulos.
-- [ ] Medir o interior do corpo e definir massa/centro de gravidade.
-- [ ] Dimensionar motores, rodas, driver e bateria.
-- [ ] Definir pinagem, barramentos e alimentação.
-- [ ] Implementar e testar firmware do ESP32 principal.
-- [ ] Integrar e testar GPS, NFC, sensores e Pan-Tilt.
-- [ ] Validar vídeo e coexistência com o controlador principal.
-- [ ] Executar testes de segurança, consumo, interferência e autonomia.
+## Princípios
+1. Emergência corta fisicamente a tração, sem depender de rede, câmera ou firmware de alto nível.
+2. ESP32 valida localmente todos os comandos de movimento.
+3. Falhas de radar, câmera, GPS, NFC, buzzer ou comunicação não neutralizam a emergência.
+4. Dados inválidos/incompletos/antigos não autorizam ação.
+5. Motores iniciam desabilitados; após reset/timeout/reconexão não há retomada automática.
+6. Alimentações de motores, servos e lógica são dimensionadas separadamente.
+7. Não presumir pinagem, corrente, autonomia ou compatibilidade sem medição.
+8. Teste host-side não equivale a build na placa nem validação física.
+9. Tudo que não foi ensaiado no hardware real permanece **não validado**.
 
-## Princípios de engenharia
-
-1. A parada de emergência deve desabilitar fisicamente a tração e não depender de rede ou software de alto nível.
-2. Sensores anticolisão ficam ligados ao ESP32 principal.
-3. Falha de GPS, NFC ou câmera não pode impedir a parada segura.
-4. Não adicionar microcontroladores sem necessidade demonstrada por testes.
-5. Separar e dimensionar a alimentação de motores, servos e lógica.
-6. Não assumir dimensões, correntes, autonomia ou compatibilidade sem medição.
-7. Recursos sem teste físico devem ser identificados como **não validados**.
-
-Consulte [o diário de bordo](docs/diario-de-bordo.md) para decisões cronológicas e [a arquitetura](docs/arquitetura.md) para responsabilidades dos módulos.
+Meta histórica de orçamento: R$ 800. Não há custo total confiável enquanto motores, bateria, driver, estrutura, proteção e frete não estiverem definidos.
