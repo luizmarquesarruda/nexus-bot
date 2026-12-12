@@ -29,15 +29,15 @@ O corpo será cilíndrico e a locomoção será exclusivamente por rodas na part
 - [ ] Definir pinagem, barramentos e alimentação.
 - [ ] Implementar o restante do firmware do ESP32 principal.
 - [ ] Integrar adaptador físico do buzzer e eventos reais.
-- [ ] Integrar e testar GPS, NFC, sensores e Pan-Tilt.
-- [ ] Validar vídeo e coexistência com o controlador principal.
+- [ ] Integrar e testar GPS, NFC, sensores ambientais, radar HLK-LD2410C e Pan-Tilt.
+- [ ] Validar radar HLK-LD2410C com janela do barril, vibração e movimento.\n- [ ] Validar vídeo e coexistência com o controlador principal.
 - [ ] Executar testes de segurança, consumo, interferência e autonomia.
 
 ## Estudos e decisões
 
 - [Estudo de aproveitamento do M5Stack StackChan](docs/estudo-stackchan.md): padrões de interação, eventos e feedback pelo buzzer.
 - [Estudo do RuView](docs/estudo-ruview.md): CSI/Wi-Fi sensing, compatibilidade, limitações e decisão de não integrar à V1.
-- [Módulo de interação do firmware](firmware/esp32/src/interaction/README.md): contrato técnico, integração e testes.
+- [Módulo de interação do firmware](firmware/esp32/src/interaction/README.md): contrato técnico, integração e testes.\n- [Estudo do radar HLK-LD2410C](docs/estudo-hlk-ld2410c.md): detecção de presença, integração UART/GPIO, montagem RF, limites e validação.\n- [Lista de compras](docs/lista-de-compras.md): BOM por subsistema, preços consultados e pendências.
 
 ## Princípios de engenharia
 
