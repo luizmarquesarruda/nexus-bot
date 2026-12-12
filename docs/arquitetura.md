@@ -108,7 +108,7 @@ A comunicação com a ESP32-CAM será definida conforme o módulo e o método de
 - Locomoção exclusivamente por rodas na parte inferior; sem pernas laterais.
 - Um único Pan-Tilt dedicado à câmera.
 - Corpo modular, com impressão 3D prevista para peças externas e suportes após medições.
-- Radar HLK-LD2410C fixo na frente, separado do Pan-Tilt, com janela RF não metálica validada em ensaio.
+- Radar HLK-LD2410C fixo na frente, separado do Pan-Tilt, com janela RF não metálica a validar em ensaio.
 - Buzzer piezo passivo para padrões sonoros próprios; sem alto-falante e sem voz falada.
 - A antiga proposta de cúpula giratória e segundo Pan-Tilt não faz parte do projeto atual.
 
