@@ -5,6 +5,7 @@ Firmware do controlador embarcado do NEXUS BOT.
 ## Módulos
 
 - `src/interaction/InteractionController.h/.cpp`: fila limitada de eventos e máquina de estados não bloqueante para feedback pelo buzzer.
+- `src/presence/PresenceController.h/.cpp`: filtro temporal de presença do radar Hi-Link HLK-LD2410C; recebe observações já normalizadas e não faz parsing UART.
 - O adaptador físico do buzzer ainda não foi conectado porque o modelo do ESP32, a pinagem e o componente piezo não foram selecionados.
 
 ## Módulo de interação
@@ -64,10 +65,10 @@ Os testes são host-side com buzzer simulado. Eles não substituem compilação 
 
 - [x] Núcleo de eventos e feedback implementado sem dependência de framework.
 - [x] Testes unitários host-side escritos para fila, prioridade, preempção, TTL, deduplicação, mute, origem e rollover do relógio.
-- [ ] Executar os testes em ambiente de compilação e registrar o resultado.
+- [x] Compilar e executar testes host-side C++11 no GitHub Actions; run #23 registrado como success. Isso não valida o adaptador físico nem a placa.
 - [ ] Selecionar framework, modelo de ESP32, buzzer e GPIO.
 - [ ] Implementar adaptador PWM/LEDC e testar com buzzer simulado na placa.
 - [ ] Integrar eventos reais de NFC, bateria, obstáculos e diagnóstico.
 - [ ] Medir corrente, audibilidade, latência e impacto no loop de controle.
 
-Tudo que não foi executado em hardware permanece **não validado**.
+O filtro de presença usa confirmação inicial de 600 ms, histerese de ausência de 2500 ms e estado de saúde separado; amostras ficam stale após 1500 ms. São parâmetros provisórios, a calibrar com o radar montado.\n\nTudo que não foi executado em hardware permanece **não validado**.
