@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "firmware/esp32/src/interaction/**"
+      - "firmware/esp32/src/presence/**"
       - "tests/firmware/interaction_controller_test.cpp"
+      - "tests/firmware/presence_controller_test.cpp"
       - ".github/workflows/interaction-host-tests.yml"
   push:
     branches: [main]
@@ -35,3 +37,13 @@ jobs:
 
       - name: Run interaction tests
         run: /tmp/nexus-interaction-test
+
+      - name: Compile C++11 presence tests
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror -pedantic \
+            tests/firmware/presence_controller_test.cpp \
+            firmware/esp32/src/presence/PresenceController.cpp \
+            -o /tmp/nexus-presence-test
+
+      - name: Run presence tests
+        run: /tmp/nexus-presence-test
