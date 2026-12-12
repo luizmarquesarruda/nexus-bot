@@ -143,8 +143,9 @@ Os testes host-side do PresenceController cobrem confirmação temporal, detecç
 
 O workflow GitHub Actions compila com C++11, -Wall -Wextra -Werror -pedantic e executa os testes de interação e presença.
 
+CI host-side: GitHub Actions run #23 no commit `7c6e0f70e91018550d291af1b0e12a1ee70808ff` concluiu com sucesso; compilação e execução dos testes de interação e presença aprovadas. Isso não valida hardware.
+
 Ainda pendente:
-- GitHub Actions executado com sucesso no commit `7c6e0f70e91018550d291af1b0e12a1ee70808ff`, run #23; compilação e execução dos testes de interação e presença aprovadas.
 - parser UART real e testes com quadros gravados do HLK-LD2410C;
 - compilação para a placa física;
 - ensaio elétrico, mecânico, RF, vibração e autonomia;
